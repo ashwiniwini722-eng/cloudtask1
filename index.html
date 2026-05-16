@@ -1,56 +1,103 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Cloud Assignment</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashwini Cloud</title>
 
-    <style>
-        body{
-            font-family: Arial;
-            background-color: #f2f2f2;
-            text-align: center;
-            margin-top: 100px;
-        }
+<style>
 
-        h1{
-            color: blue;
-        }
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#1c92d2);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+}
 
-        p{
-            font-size: 20px;
-        }
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
 
-        button{
-            padding: 10px 20px;
-            background-color: blue;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
+.box{
+    width:400px;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    color:white;
+    box-shadow:0 0 30px rgba(0,0,0,0.3);
+    animation:float 3s ease-in-out infinite;
+}
 
-        button:hover{
-            background-color: darkblue;
-        }
-    </style>
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0px);}
+}
+
+h1{
+    font-size:45px;
+    margin-bottom:20px;
+    animation:glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #fff;
+    }
+    to{
+        text-shadow:0 0 20px #00e5ff;
+    }
+}
+
+p{
+    font-size:20px;
+    margin:15px 0;
+}
+
+</style>
 </head>
 
 <body>
 
-    <h1>Cloud Computing Assignment</h1>
+<div class="box">
 
-    <p>
-        cmyk/cloudtask development by creating an account on GitHub
-    </p>
+<h1>AshwiniCloud</h1>
 
-    <button onclick="showMessage()">
-        Click Me
-    </button>
+<p><b>Software Version:</b> 1.0.0</p>
 
-    <script>
-        function showMessage(){
-            alert("Cloud Project Running Successfully");
-        }
-    </script>
+<p>
+<b>Current Time:</b>
+<span id="time"></span>
+</p>
+
+<p><b>Cloud Type:</b> Cloud Computing</p>
+
+<p><b>Status:</b> Running Successfully 🚀</p>
+
+</div>
+
+<script>
+
+function updateTime(){
+document.getElementById("time").innerHTML =
+new Date().toLocaleString();
+}
+
+setInterval(updateTime,1000);
+
+updateTime();
+
+</script>
 
 </body>
 </html>
